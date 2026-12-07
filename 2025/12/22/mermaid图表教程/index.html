@@ -47,6 +47,8 @@
 
 
 
+<script src="https://s4.zstatic.net/ajax/libs/twikoo/1.6.31/twikoo.all.min.js"></script>
+
 
 
 <link rel="stylesheet" href="/css/main.css" />
@@ -188,15 +190,15 @@
             
             <span class="tag">
                 
-                <a href="/tags/mermaid/" style="color: #00a596">
-                    mermaid
+                <a href="/tags/%E6%95%99%E7%A8%8B/" style="color: #00a596">
+                    教程
                 </a>
             </span>
             
             <span class="tag">
                 
-                <a href="/tags/%E6%95%99%E7%A8%8B/" style="color: #00bcd4">
-                    教程
+                <a href="/tags/mermaid/" style="color: #ffa2c4">
+                    mermaid
                 </a>
             </span>
             
@@ -445,6 +447,10 @@ pie
     
     
     
+    <div id="comment">
+        <div id="twikoo-container"></div>
+    </div>
+    
     
 </div>
 
@@ -501,6 +507,16 @@ pie
 
 
 
+
+<script>
+    twikoo.init({
+        el: "#twikoo-container",
+        envId: "https://kylin256comments.netlify.app/.netlify/functions/twikoo",
+        region: "",
+        path: location.pathname,
+        lang: "",
+    })
+</script>
 
 
     

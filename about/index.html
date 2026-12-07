@@ -47,6 +47,8 @@
 
 
 
+<script src="https://s4.zstatic.net/ajax/libs/twikoo/1.6.31/twikoo.all.min.js"></script>
+
 
 
 <link rel="stylesheet" href="/css/main.css" />
@@ -175,7 +177,7 @@
     
     <div class="content" v-pre>
         <h2 id="👋-你好，欢迎来到这儿"><a href="#👋-你好，欢迎来到这儿" class="headerlink" title="👋 你好，欢迎来到这儿"></a>👋 你好，欢迎来到这儿</h2><blockquote>
-<p>这里是kylin<br>很高兴向你做介绍😉</p>
+<p>这里是kylin256<br>很高兴向你做介绍😉</p>
 </blockquote>
 <h2 id="🛠️-技能"><a href="#🛠️-技能" class="headerlink" title="🛠️ 技能"></a>🛠️ 技能</h2><ul>
 <li>🐍 Python</li>
@@ -220,7 +222,7 @@
 </tr>
 <tr>
 <td align="center">邮箱</td>
-<td align="left"><a href="mailto:&#108;&#50;&#x38;&#54;&#51;&#51;&#52;&#x34;&#x31;&#53;&#x36;&#x40;&#x66;&#111;&#120;&#x6d;&#97;&#x69;&#x6c;&#46;&#x63;&#111;&#x6d;">&#108;&#50;&#x38;&#54;&#51;&#51;&#52;&#x34;&#x31;&#53;&#x36;&#x40;&#x66;&#111;&#120;&#x6d;&#97;&#x69;&#x6c;&#46;&#x63;&#111;&#x6d;</a></td>
+<td align="left"><a href="mailto:&#108;&#x32;&#56;&#54;&#51;&#x33;&#52;&#x34;&#49;&#x35;&#54;&#64;&#x66;&#111;&#x78;&#109;&#97;&#x69;&#x6c;&#x2e;&#x63;&#111;&#109;">&#108;&#x32;&#56;&#54;&#51;&#x33;&#52;&#x34;&#49;&#x35;&#54;&#64;&#x66;&#111;&#x78;&#109;&#97;&#x69;&#x6c;&#x2e;&#x63;&#111;&#109;</a></td>
 </tr>
 <tr>
 <td align="center">Github</td>
@@ -239,6 +241,10 @@
     </div>
     
     
+    
+    <div id="comment">
+        <div id="twikoo-container"></div>
+    </div>
     
     
 </div>
@@ -289,6 +295,16 @@
 
 
 
+
+<script>
+    twikoo.init({
+        el: "#twikoo-container",
+        envId: "https://kylin256comments.netlify.app/.netlify/functions/twikoo",
+        region: "",
+        path: location.pathname,
+        lang: "",
+    })
+</script>
 
 
     

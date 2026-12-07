@@ -3,7 +3,7 @@
   'use strict';
   
   window.addEventListener('load', function() {
-    console.log('Fixed Particlex TOC 初始化...');
+    // console.log('Fixed Particlex TOC 初始化...');
     setTimeout(createFixedTOC, 800);
   });
   
@@ -40,7 +40,7 @@
     });
     
     if (!bestContainer) {
-      console.log('未找到最佳容器，使用 body');
+      // console.log('未找到最佳容器，使用 body');
       bestContainer = document.body;
     }
     
@@ -60,11 +60,11 @@
     });
     
     if (headings.length < 2) {
-      console.log('有效标题不足，跳过目录生成');
+      // console.log('有效标题不足，跳过目录生成');
       return;
     }
     
-    console.log('有效标题数量:', headings.length);
+    // console.log('有效标题数量:', headings.length);
     
     // 3. 清理可能已存在的目录
     document.querySelectorAll('.enhanced-toc, #enhanced-particlex-toc, #fixed-particlex-toc, .fixed-toc').forEach(el => {
@@ -185,7 +185,7 @@
     // 10. 添加滚动监听
     addScrollListener(headings, tocContainer);
     
-    console.log('修复版目录创建完成！');
+    // console.log('修复版目录创建完成！');
   }
   
   // 平滑滚动到元素

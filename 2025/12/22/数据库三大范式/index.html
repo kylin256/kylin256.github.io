@@ -47,6 +47,8 @@
 
 
 
+<script src="https://s4.zstatic.net/ajax/libs/twikoo/1.6.31/twikoo.all.min.js"></script>
+
 
 
 <link rel="stylesheet" href="/css/main.css" />
@@ -188,14 +190,14 @@
             
             <span class="tag">
                 
-                <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/" style="color: #03a9f4">
+                <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/" style="color: #00a596">
                     数据库
                 </a>
             </span>
             
             <span class="tag">
                 
-                <a href="/tags/%E4%B8%89%E5%A4%A7%E8%8C%83%E5%BC%8F/" style="color: #ff7d73">
+                <a href="/tags/%E4%B8%89%E5%A4%A7%E8%8C%83%E5%BC%8F/" style="color: #00bcd4">
                     三大范式
                 </a>
             </span>
@@ -711,6 +713,10 @@ CREATE TABLE 订单详情 (
     
     
     
+    <div id="comment">
+        <div id="twikoo-container"></div>
+    </div>
+    
     
 </div>
 
@@ -767,6 +773,16 @@ CREATE TABLE 订单详情 (
 
 
 
+
+<script>
+    twikoo.init({
+        el: "#twikoo-container",
+        envId: "https://kylin256comments.netlify.app/.netlify/functions/twikoo",
+        region: "",
+        path: location.pathname,
+        lang: "",
+    })
+</script>
 
 
     
