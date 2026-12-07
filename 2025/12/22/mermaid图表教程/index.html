@@ -3,8 +3,8 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8" />
-    <title>Mermaid图表教程 | Kylin的站点</title>
-    <meta name="author" content="Kylin" />
+    <title>Mermaid图表教程 | Kylin256的站点</title>
+    <meta name="author" content="Kylin256" />
     <meta name="description" content="" />
     <meta name="keywords" content="" />
     <meta
@@ -47,8 +47,6 @@
 
 
 
-<script src="https://s4.zstatic.net/ajax/libs/twikoo/1.6.31/twikoo.all.min.js"></script>
-
 
 
 <link rel="stylesheet" href="/css/main.css" />
@@ -68,7 +66,7 @@
         <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
     <nav id="desktop-menu">
         <a class="title" href="/">
-            <span>KYLIN的站点</span>
+            <span>KYLIN256的站点</span>
         </a>
         
         <a href="/">
@@ -100,7 +98,7 @@
     <nav id="mobile-menu">
         <div class="title" @click="showMenuItems = !showMenuItems">
             <i class="fa-solid fa-bars fa-fw"></i>
-            <span>&emsp;KYLIN的站点</span>
+            <span>&emsp;KYLIN256的站点</span>
         </div>
         <transition name="slide">
             <div class="items" v-show="showMenuItems">
@@ -190,15 +188,15 @@
             
             <span class="tag">
                 
-                <a href="/tags/%E6%95%99%E7%A8%8B/" style="color: #ff7d73">
-                    教程
+                <a href="/tags/mermaid/" style="color: #00a596">
+                    mermaid
                 </a>
             </span>
             
             <span class="tag">
                 
-                <a href="/tags/mermaid/" style="color: #03a9f4">
-                    mermaid
+                <a href="/tags/%E6%95%99%E7%A8%8B/" style="color: #00bcd4">
+                    教程
                 </a>
             </span>
             
@@ -447,10 +445,6 @@ pie
     
     
     
-    <div id="comment">
-        <div id="twikoo-container"></div>
-    </div>
-    
     
 </div>
 
@@ -458,11 +452,11 @@ pie
     <div id="footer-wrap">
         <div>
             &copy;
-            2022 - 2026 Kylin的站点
+            2022 - 2026 Kylin256的站点
             <span id="footer-icon">
                 <i class="fa-solid fa-font-awesome fa-fw"></i>
             </span>
-            &commat;Kylin
+            &commat;Kylin256
         </div>
         <div>
             Based on the <a href="https://hexo.io">Hexo Engine</a> &amp;
@@ -507,16 +501,6 @@ pie
 
 
 
-
-<script>
-    twikoo.init({
-        el: "#twikoo-container",
-        envId: "https://kylin256comments.netlify.app/.netlify/functions/twikoo",
-        region: "",
-        path: location.pathname,
-        lang: "",
-    })
-</script>
 
 
     
