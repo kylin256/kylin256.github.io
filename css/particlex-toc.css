@@ -130,9 +130,31 @@
 }
 
 @media screen and (max-width: 768px) {
+  /* 手机端把目录坞在屏幕底部，默认折叠（见 particlex-toc.js），点开再向上展开 */
   #fixed-particlex-toc {
-    right: 15px;
-    left: 15px;
+    top: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+    left: 12px;
     width: auto;
+    max-height: 65vh;
+  }
+  .toc-header {
+    padding: 10px 14px;
+  }
+  .toc-content {
+    padding: 10px 12px;
+    max-height: 45vh;
+  }
+  .toc-item {
+    margin: 2px 0;
+  }
+  .toc-item a {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  /* 折叠状态下只留一个展开按钮，避免两个向上箭头造成误解 */
+  #fixed-particlex-toc.collapsed .toc-back-to-top {
+    display: none;
   }
 }

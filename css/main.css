@@ -993,3 +993,157 @@ ol li {
     margin: 2px 0 8px 1.6em;
     color: #5c6b7a;
 }
+
+/* ===== 移动端适配（≤768px） ===== */
+@media (max-width: 768px) {
+    /* 首页首屏：350px 定宽 + 50px 内边距会把 .wrap 撑到 436px，导致标题溢出被裁 */
+    #home-head #home-info,
+    #home-head #home-info .info {
+        height: auto;
+        min-height: 320px;
+        width: 100%;
+        max-width: 350px;
+    }
+    #home-head #home-info .info .wrap {
+        box-sizing: border-box;
+        padding: 30px 18px;
+        width: 100%;
+    }
+    #home-head #home-info .info .wrap h1 {
+        font-size: clamp(26px, 8.5vw, 40px);
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+    #home-head #home-info .info .wrap h3 {
+        font-size: 15px;
+    }
+
+    /* 主题给标题设了 word-break: keep-all，长英文/链接会顶出屏幕 */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .article {
+        padding: 16px;
+    }
+    /* 底部固定的目录条会盖住文末，留出高度 */
+    .article {
+        padding-bottom: 80px;
+    }
+    .article h1 {
+        font-size: 26px;
+    }
+    .article h2 {
+        font-size: 23px;
+    }
+    .article h3 {
+        font-size: 20px;
+    }
+
+    /* 正文图片占满可用宽度，别缩到 75% */
+    .content img,
+    .content video,
+    .content iframe {
+        max-width: 100%;
+    }
+
+    /* 表格横向滚动，别把页面撑宽 */
+    .article table:not(.hljs-ln) {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .article table:not(.hljs-ln) tr th,
+    .article table:not(.hljs-ln) tr td {
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+
+    /* 代码块：收窄左右留白，多留几列可读宽度 */
+    .code-content {
+        padding: 45px 14px 16px;
+    }
+    .hljs-ln-code {
+        padding-left: 12px !important;
+    }
+
+    /* 首页文章卡片 */
+    #home-posts .post {
+        padding: 18px 16px;
+    }
+
+    /* Twikoo 评论框 */
+    .twikoo {
+        font-size: 14px;
+    }
+    .tk-admin {
+        max-width: 100%;
+    }
+    .tk-submit .tk-row.actions,
+    .tk-row.actions {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    /* 表情面板：改成底部半屏面板，整宽 + 加粗滚动条，手指好拖 */
+    .twikoo .OwO-body {
+        position: fixed;
+        top: auto;
+        left: 10px;
+        right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        width: auto;
+        max-width: none;
+        border-radius: 12px;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+        /* 要压在底部目录条（z-index:9999）之上 */
+        z-index: 10001;
+    }
+    .twikoo .OwO-body .OwO-items {
+        max-height: 46vh !important;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        /* 拖动滚动交给 main.js 处理，避免和页面滚动打架 */
+        touch-action: none;
+        scrollbar-width: auto;
+        scrollbar-color: #8ab5ff #eef4ff;
+        padding-bottom: 4px;
+    }
+    /* 全局滚动条是 12px + 3px 描边，这里要显式覆盖，否则只剩 2px 可见 */
+    .twikoo .OwO-body .OwO-items::-webkit-scrollbar {
+        width: 12px;
+    }
+    .twikoo .OwO-body .OwO-items::-webkit-scrollbar-thumb {
+        background: #8ab5ff;
+        border: 2px solid #eef4ff;
+        border-radius: 100px;
+    }
+    .twikoo .OwO-body .OwO-items::-webkit-scrollbar-track {
+        background: #eef4ff;
+        border-radius: 100px;
+    }
+    /* 表情格子加大点击面积 */
+    .twikoo .OwO-body .OwO-item {
+        padding: 9px 3px;
+    }
+    .twikoo .OwO-body .OwO-bar {
+        position: sticky;
+        bottom: 0;
+        background: inherit;
+    }
+}
+
+/* 兜底：任何元素都不该把页面横向撑开 */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}

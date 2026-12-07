@@ -147,7 +147,13 @@
     
     // 7. 折叠功能（修复版）
     const toggleBtn = tocContainer.querySelector('.toc-toggle');
-    let isCollapsed = false;
+    const toggleIcon = toggleBtn.querySelector('.toggle-icon');
+    // 手机端默认折叠，避免目录卡片占满首屏
+    let isCollapsed = window.innerWidth <= 768;
+    if (isCollapsed) {
+      tocContainer.classList.add('collapsed');
+      toggleIcon.style.transform = 'rotate(180deg)';
+    }
     
     toggleBtn.addEventListener('click', function(e) {
       e.stopPropagation();
@@ -156,12 +162,23 @@
       if (isCollapsed) {
         // 折叠
         tocContainer.classList.add('collapsed');
-        toggleBtn.querySelector('.toggle-icon').style.transform = 'rotate(180deg)';
+        toggleIcon.style.transform = 'rotate(180deg)';
       } else {
         // 展开
         tocContainer.classList.remove('collapsed');
-        toggleBtn.querySelector('.toggle-icon').style.transform = 'rotate(0deg)';
+        toggleIcon.style.transform = 'rotate(0deg)';
       }
+    });
+    
+    // 手机端点击目录项后自动收起，避免目录长时间遮住正文
+    tocContainer.querySelectorAll('.toc-item a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.innerWidth <= 768) {
+          isCollapsed = true;
+          tocContainer.classList.add('collapsed');
+          toggleIcon.style.transform = 'rotate(180deg)';
+        }
+      });
     });
     
     // 8. 回到顶部功能
@@ -214,75 +231,95 @@
     history.replaceState(null, null, ' ');
   }
   
-  // 拖拽功能
+  // 拖拽功能（Pointer Events：鼠标和触屏通用，手机端也能拖）
   function addDragFunctionality(element) {
     let isDragging = false;
     let startX, startY, startLeft, startTop;
-    
+    let activePointer = null;
+
     const header = element.querySelector('.toc-header');
-    
     header.style.cursor = 'move';
-    header.addEventListener('mousedown', startDrag);
-    
-    // 阻止按钮触发拖拽
-    header.addEventListener('mousedown', function(e) {
-      if (e.target.closest('button')) {
-        e.stopPropagation();
-        return false;
-      }
-    });
-    
+    // 触屏拖动标题栏时不要触发页面滚动
+    header.style.touchAction = 'none';
+
+    header.addEventListener('pointerdown', startDrag);
+    header.addEventListener('pointermove', drag);
+    header.addEventListener('pointerup', stopDrag);
+    header.addEventListener('pointercancel', stopDrag);
+    header.addEventListener('lostpointercapture', stopDrag);
+
     function startDrag(e) {
-      // 如果点击的是按钮，不启动拖拽
+      // 按钮不参与拖拽
       if (e.target.closest('button')) return;
-      
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+
       isDragging = true;
+      activePointer = e.pointerId;
       const rect = element.getBoundingClientRect();
-      
+
+      // 手机端是坞底布局（top:auto; bottom:12px），先转成固定坐标再拖
       startLeft = rect.left;
       startTop = rect.top;
       startX = e.clientX;
       startY = e.clientY;
-      
+      element.style.right = 'auto';
+      element.style.bottom = 'auto';
+      element.style.left = startLeft + 'px';
+      element.style.top = startTop + 'px';
+      // 手机端坞底时宽度由 left/right 决定，拖拽前先固定住宽度
+      element.style.width = rect.width + 'px';
+
       element.style.transition = 'none';
       element.classList.add('dragging');
-      
-      document.addEventListener('mousemove', drag);
-      document.addEventListener('mouseup', stopDrag);
-      
+
+      try {
+        if (header.setPointerCapture && activePointer != null) {
+          header.setPointerCapture(activePointer);
+        }
+      } catch (err) {}
+
       e.preventDefault();
     }
-    
+
     function drag(e) {
-      if (!isDragging) return;
-      
+      if (!isDragging || (activePointer != null && e.pointerId !== activePointer)) return;
+
       const deltaX = e.clientX - startX;
       const deltaY = e.clientY - startY;
-      
+
       let newLeft = startLeft + deltaX;
       let newTop = startTop + deltaY;
-      
+
       // 限制在视窗内
       const maxX = window.innerWidth - element.offsetWidth;
       const maxY = window.innerHeight - element.offsetHeight;
-      
-      newLeft = Math.max(10, Math.min(newLeft, maxX - 10));
-      newTop = Math.max(10, Math.min(newTop, maxY - 10));
-      
+
+      newLeft = Math.max(8, Math.min(newLeft, maxX - 8));
+      newTop = Math.max(8, Math.min(newTop, maxY - 8));
+
       element.style.left = newLeft + 'px';
       element.style.top = newTop + 'px';
-      element.style.right = 'auto';
     }
-    
+
     function stopDrag() {
       if (!isDragging) return;
-      
+
       isDragging = false;
+      activePointer = null;
       element.style.transition = '';
       element.classList.remove('dragging');
-      
-      document.removeEventListener('mousemove', drag);
-      document.removeEventListener('mouseup', stopDrag);
+
+      // 手机端：拖到底部附近就吸回坞底，方便还原
+      if (window.innerWidth <= 768) {
+        const rect = element.getBoundingClientRect();
+        if (window.innerHeight - rect.bottom < 70) {
+          element.style.left = '';
+          element.style.top = '';
+          element.style.right = '';
+          element.style.bottom = '';
+          element.style.width = '';
+        }
+      }
     }
   }
   
