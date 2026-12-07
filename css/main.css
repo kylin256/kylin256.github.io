@@ -973,3 +973,23 @@ ol li {
         padding-left: 20px;
     }
 }
+
+/* ===== Twikoo 2.x 评论系统适配 ===== */
+/* 主题全局的 * { position: relative } 会让表情面板 .OwO-body（position:absolute; left:0; right:0）
+   以约 19px 宽的表情图标 .OwO 作为定位父级，面板因此被压成一条竖线；
+   置回 static 后，由 twikoo 自带的 .tk-row.actions { position: relative } 作为定位父级，面板恢复 500px 宽 */
+.twikoo .OwO {
+    position: static;
+}
+/* 定义列表（markdown-it-deflist）：主题的 * { margin: 0; padding: 0 } 会清掉 dd 的默认缩进 */
+.article dl {
+    margin: 15px 0;
+}
+.article dt {
+    font-weight: 600;
+    margin-top: 8px;
+}
+.article dd {
+    margin: 2px 0 8px 1.6em;
+    color: #5c6b7a;
+}

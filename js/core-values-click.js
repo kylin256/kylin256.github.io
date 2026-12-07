@@ -24,6 +24,9 @@
     
     // 鼠标点击事件
     document.addEventListener('click', function(e) {
+        // 输入框、按钮、链接上不触发粒子，避免干扰表单与按钮自身的点击交互
+        if (e.target && e.target.closest && e.target.closest('input, textarea, select, button, a, label')) return;
+
         // 限制同时显示的粒子数量
         if (particleCount >= maxParticles) return;
         
@@ -129,18 +132,6 @@
                 particleCount--;
             }
         }, 2500);
-    });
-    
-    // 防止在输入框等元素上触发
-    document.addEventListener('DOMContentLoaded', function() {
-        const inputs = ['input', 'textarea', 'select', 'button', 'a'];
-        inputs.forEach(tagName => {
-            document.querySelectorAll(tagName).forEach(el => {
-                el.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                }, true);
-            });
-        });
     });
     
     // 移动设备适配

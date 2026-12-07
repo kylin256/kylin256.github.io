@@ -5,17 +5,16 @@
     border-radius: 8px;
     background-color: #fff;
     margin: 20px auto;
-    min-height: 200px;
+    /* 高度由图表自身决定，不再给固定高度，避免小图被拉伸、大图被压扁 */
+    padding: 12px 0;
     width: 100%;
 }
 
 /* 透明容器 */
 .mermaid-interactive-container {
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: relative;
     width: 100%;
-    height: 100%;
+    height: auto;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -27,7 +26,8 @@
 .mermaid-interactive-container svg {
     display: block;
     max-width: 100%;
-    max-height: 100%;
+    /* 不限制最大高度：否则小图表会被强行放大到容器高度 */
+    max-height: none;
     cursor: grab;
     user-select: none;
     transform-origin: center center;

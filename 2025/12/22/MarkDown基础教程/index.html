@@ -47,7 +47,7 @@
 
 
 
-<script src="https://s4.zstatic.net/ajax/libs/twikoo/1.6.31/twikoo.all.min.js"></script>
+<script src="/js/lib/twikoo.all.min.js"></script>
 
 
 
@@ -190,14 +190,14 @@
             
             <span class="tag">
                 
-                <a href="/tags/MarkDown/" style="color: #ffa2c4">
+                <a href="/tags/MarkDown/" style="color: #00a596">
                     MarkDown
                 </a>
             </span>
             
             <span class="tag">
                 
-                <a href="/tags/%E6%95%99%E7%A8%8B/" style="color: #00a596">
+                <a href="/tags/%E6%95%99%E7%A8%8B/" style="color: #03a9f4">
                     教程
                 </a>
             </span>
@@ -207,23 +207,31 @@
     </div>
     
     <div class="content" v-pre>
-        <h1 id="Markdown-基础教程"><a href="#Markdown-基础教程" class="headerlink" title="Markdown 基础教程"></a>Markdown 基础教程</h1><ul>
-<li>Markdown 是一种轻量级标记语言，使用纯文本格式编写文档，可以轻松转换为 HTML。它简单易学，适合写作、笔记、文档等场景。<span id="more"></span></li>
+        <h1>Markdown 基础教程</h1>
+<ul>
+<li>Markdown 是一种轻量级标记语言，使用纯文本格式编写文档，可以轻松转换为 HTML。它简单易学，适合写作、笔记、文档等场景。</li>
 </ul>
-<h2 id="基础语法"><a href="#基础语法" class="headerlink" title="基础语法"></a>基础语法</h2><h3 id="1-标题"><a href="#1-标题" class="headerlink" title="1. 标题"></a>1. 标题</h3><pre><code class="markdown"># 一级标题
+<span id="more"></span>
+<h2 id="基础语法">基础语法<a class="headerlink" href="#基础语法"></a></h2>
+<h3 id="1-标题">1. 标题<a class="headerlink" href="#1-标题"></a></h3>
+<pre><code class="markdown"># 一级标题
 ## 二级标题
 ### 三级标题
 #### 四级标题
 ##### 五级标题
 ###### 六级标题
 </code></pre>
-<h3 id="2-段落和换行"><a href="#2-段落和换行" class="headerlink" title="2. 段落和换行"></a>2. 段落和换行</h3><ul>
-<li><p>普通段落：直接输入文字，空一行分隔段落</p>
+<h3 id="2-段落和换行">2. 段落和换行<a class="headerlink" href="#2-段落和换行"></a></h3>
+<ul>
+<li>
+<p>普通段落：直接输入文字，空一行分隔段落</p>
 </li>
-<li><p>强制换行：行尾添加两个空格或使用 <code>&lt;br&gt; </code>标签</p>
+<li>
+<p>强制换行：行尾添加两个空格或使用 <code>&lt;br&gt; </code>标签</p>
 </li>
 </ul>
-<h3 id="3-文字强调"><a href="#3-文字强调" class="headerlink" title="3. 文字强调"></a>3. 文字强调</h3><pre><code class="markdown">*斜体文本* 或 _斜体文本_
+<h3 id="3-文字强调">3. 文字强调<a class="headerlink" href="#3-文字强调"></a></h3>
+<pre><code class="markdown">*斜体文本* 或 _斜体文本_
 
 **粗体文本** 或 __粗体文本__
 
@@ -231,7 +239,8 @@
 
 ~~删除线文本~~
 </code></pre>
-<h3 id="4-列表"><a href="#4-列表" class="headerlink" title="4. 列表"></a>4. 列表</h3><ul>
+<h3 id="4-列表">4. 列表<a class="headerlink" href="#4-列表"></a></h3>
+<ul>
 <li>无序列表</li>
 </ul>
 <pre><code class="markdown">- 项目一
@@ -250,38 +259,47 @@
    2. 子项
 3. 第三项
 </code></pre>
-<h3 id="4-链接"><a href="#4-链接" class="headerlink" title="4. 链接"></a>4. 链接</h3><pre><code class="markdown">[链接文字](URL &quot;可选标题&quot;)
+<h3 id="4-链接">4. 链接<a class="headerlink" href="#4-链接"></a></h3>
+<pre><code class="markdown">[链接文字](URL &quot;可选标题&quot;)
 
 示例：
 [Google](https://google.com)
 [百度](https://baidu.com &quot;百度首页&quot;)
 </code></pre>
-<p>输入进来这个样子<br><a href="https://google.com/">Google</a><br><a href="https://baidu.com/" title="百度首页">百度</a></p>
-<h3 id="6-图片"><a href="#6-图片" class="headerlink" title="6. 图片"></a>6. 图片</h3><pre><code class="markdown">![替代文字](图片URL &quot;可选标题&quot;)
+<p>输入进来这个样子
+<a href="https://google.com">Google</a>
+<a href="https://baidu.com" title="百度首页">百度</a></p>
+<h3 id="6-图片">6. 图片<a class="headerlink" href="#6-图片"></a></h3>
+<pre><code class="markdown">![替代文字](图片URL &quot;可选标题&quot;)
 
 示例：
 ![百度logo](https://m.baidu.com/se/static/img/iphone/logo.png &quot;图片说明&quot;)
 </code></pre>
-<p>输入后这个样子<br><img src="https://m.baidu.com/se/static/img/iphone/logo.png" alt="百度logo" title="图片说明"></p>
-<h3 id="7-代码"><a href="#7-代码" class="headerlink" title="7. 代码"></a>7. 代码</h3><ul>
+<p>输入后这个样子
+<img src="https://m.baidu.com/se/static/img/iphone/logo.png" alt="百度logo" title="图片说明"></p>
+<h3 id="7-代码">7. 代码<a class="headerlink" href="#7-代码"></a></h3>
+<ul>
 <li>行内代码</li>
 </ul>
 <pre><code class="markdown">使用 `code` 包裹行内代码
 </code></pre>
 <ul>
-<li>代码块<blockquote>
-<p>使用三个反引号<code>这种```就是反引号</code>包围代码<br>在第三个反引号右边可以写上代码语言（不是必须写，可以留空），也就是说，总共六个反引号。</p>
-</blockquote>
-</li>
+<li>代码块</li>
 </ul>
+<blockquote>
+<p>使用三个反引号<code>这种```就是反引号</code>包围代码
+在第三个反引号右边可以写上代码语言（不是必须写，可以留空），也就是说，总共六个反引号。</p>
+</blockquote>
 <p><img src="https://www.runoob.com/wp-content/uploads/2019/03/d680c492-f0c1-47e8-9835-b12fcbab3238.png" alt="菜鸟教程md代码块图片" title="这是菜鸟教程上的图片，借用一下用来展示"></p>
-<h3 id="8-引用"><a href="#8-引用" class="headerlink" title="8. 引用"></a>8. 引用</h3><pre><code class="markdown">&gt; 引用内容
+<h3 id="8-引用">8. 引用<a class="headerlink" href="#8-引用"></a></h3>
+<pre><code class="markdown">&gt; 引用内容
 &gt; 
 &gt; 多行引用
 &gt; 
 &gt;&gt; 嵌套引用
 </code></pre>
-<h3 id="9-表格"><a href="#9-表格" class="headerlink" title="9. 表格"></a>9. 表格</h3><pre><code class="markdown">| 表头1 | 表头2 | 表头3 |
+<h3 id="9-表格">9. 表格<a class="headerlink" href="#9-表格"></a></h3>
+<pre><code class="markdown">| 表头1 | 表头2 | 表头3 |
 |-------|-------|-------|
 | 内容1 | 内容2 | 内容3 |
 | 左对齐 | 居中对齐 | 右对齐 |
@@ -294,7 +312,8 @@
 <th>表头3</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>内容1</td>
 <td>内容2</td>
 <td>内容3</td>
@@ -304,7 +323,8 @@
 <td>居中对齐</td>
 <td>右对齐</td>
 </tr>
-</tbody></table>
+</tbody>
+</table>
 <p>对齐方式控制：</p>
 <pre><code class="markdown">| 左对齐 | 居中对齐 | 右对齐 |
 |:------|:------:|------:|
@@ -313,79 +333,104 @@
 <table>
 <thead>
 <tr>
-<th align="left">左对齐</th>
-<th align="center">居中对齐</th>
-<th align="right">右对齐</th>
+<th style="text-align:left">左对齐</th>
+<th style="text-align:center">居中对齐</th>
+<th style="text-align:right">右对齐</th>
 </tr>
 </thead>
-<tbody><tr>
-<td align="left">内容</td>
-<td align="center">内容</td>
-<td align="right">内容</td>
+<tbody>
+<tr>
+<td style="text-align:left">内容</td>
+<td style="text-align:center">内容</td>
+<td style="text-align:right">内容</td>
 </tr>
-</tbody></table>
-<h3 id="10-水平分割线"><a href="#10-水平分割线" class="headerlink" title="10. 水平分割线"></a>10. 水平分割线</h3><pre><code class="markdown">---
+</tbody>
+</table>
+<h3 id="10-水平分割线">10. 水平分割线<a class="headerlink" href="#10-水平分割线"></a></h3>
+<pre><code class="markdown">---
 ***
 ___
 </code></pre>
 <hr>
 <hr>
 <hr>
-<h3 id="11-任务列表"><a href="#11-任务列表" class="headerlink" title="11. 任务列表"></a>11. 任务列表</h3><pre><code class="markdown">- [ ] 未完成任务
+<h3 id="11-任务列表">11. 任务列表<a class="headerlink" href="#11-任务列表"></a></h3>
+<pre><code class="markdown">- [ ] 未完成任务
 - [x] 已完成任务
 - [ ] 另一个任务
 </code></pre>
-<ul>
-<li><input disabled="" type="checkbox"> 未完成任务</li>
-<li><input checked="" disabled="" type="checkbox"> 已完成任务</li>
-<li><input disabled="" type="checkbox"> 另一个任务</li>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> 未完成任务</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> 已完成任务</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> 另一个任务</li>
 </ul>
-<h3 id="12-脚注"><a href="#12-脚注" class="headerlink" title="12. 脚注"></a>12. 脚注</h3><pre><code class="markdown">这是一个带有脚注的文本[^1]
+<h3 id="12-脚注">12. 脚注<a class="headerlink" href="#12-脚注"></a></h3>
+<pre><code class="markdown">这是一个带有脚注的文本[^1]
 
 [^1]: 这是脚注的内容
 </code></pre>
-<p>这是一个带有脚注的文本<a href="%E8%BF%99%E6%98%AF%E8%84%9A%E6%B3%A8%E7%9A%84%E5%86%85%E5%AE%B9">^1</a></p>
-<h3 id="13-转义字符"><a href="#13-转义字符" class="headerlink" title="13. 转义字符"></a>13. 转义字符</h3><p>使用反斜杠转义特殊字符：</p>
+<p>这是一个带有脚注的文本<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></p>
+<h3 id="13-转义字符">13. 转义字符<a class="headerlink" href="#13-转义字符"></a></h3>
+<p>使用反斜杠转义特殊字符：</p>
 <pre><code class="markdown">\* 这不是斜体 \*
 \# 这不是标题
 \[这不是链接]
 </code></pre>
-<p>* 这不是斜体 *<br># 这不是标题<br>[这不是链接]</p>
-<h2 id="高级特性"><a href="#高级特性" class="headerlink" title="高级特性"></a>高级特性</h2><h3 id="14-目录（部分解析器支持）"><a href="#14-目录（部分解析器支持）" class="headerlink" title="14. 目录（部分解析器支持）"></a>14. 目录（部分解析器支持）</h3><pre><code class="markdown">输入[TOC]即可自动生成目录
+<p>* 这不是斜体 *
+# 这不是标题
+[这不是链接]</p>
+<h2 id="高级特性">高级特性<a class="headerlink" href="#高级特性"></a></h2>
+<h3 id="14-目录（部分解析器支持）">14. 目录（部分解析器支持）<a class="headerlink" href="#14-目录（部分解析器支持）"></a></h3>
+<pre><code class="markdown">输入[TOC]即可自动生成目录
 </code></pre>
-<h3 id="15-定义列表"><a href="#15-定义列表" class="headerlink" title="15. 定义列表"></a>15. 定义列表</h3><pre><code class="markdown">术语1
+<h3 id="15-定义列表">15. 定义列表<a class="headerlink" href="#15-定义列表"></a></h3>
+<pre><code class="markdown">术语1
 : 定义1
 
 术语2
 : 定义2
 </code></pre>
-<dl><dt>术语1</dt><dd>定义1</dd></dl><dl><dt>术语2</dt><dd>定义2</dd></dl><h3 id="16-上标和下标"><a href="#16-上标和下标" class="headerlink" title="16. 上标和下标"></a>16. 上标和下标</h3><pre><code class="markdown">上标：X^2^
+<dl>
+<dt>术语1</dt>
+<dd>定义1</dd>
+<dt>术语2</dt>
+<dd>定义2</dd>
+</dl>
+<h3 id="16-上标和下标">16. 上标和下标<a class="headerlink" href="#16-上标和下标"></a></h3>
+<pre><code class="markdown">上标：X^2^
 下标：H~2~O
 </code></pre>
-<p>上标：X^2^<br>下标：H<del>2</del>O</p>
-<h2 id="实践建议"><a href="#实践建议" class="headerlink" title="实践建议"></a>实践建议</h2><ul>
+<p>上标：X<sup>2</sup>
+下标：H<sub>2</sub>O</p>
+<h2 id="实践建议">实践建议<a class="headerlink" href="#实践建议"></a></h2>
+<ul>
 <li>保持一致性：在整个文档中使用相同的标记风格</li>
 <li>适当换行：每行建议不超过 80 个字符，提高可读性</li>
 <li>使用空格：在列表、链接等标记后添加空格</li>
 <li>备份源文件：保留原始的 .md 文件</li>
 </ul>
-<h2 id="注释语法（部分解析器支持）："><a href="#注释语法（部分解析器支持）：" class="headerlink" title="注释语法（部分解析器支持）："></a>注释语法（部分解析器支持）：</h2><pre><code class="markdown">&lt;!-- 这是注释，不会显示 --&gt;
+<h2 id="注释语法（部分解析器支持）：">注释语法（部分解析器支持）：<a class="headerlink" href="#注释语法（部分解析器支持）："></a></h2>
+<pre><code class="markdown">&lt;!-- 这是注释，不会显示 --&gt;
 </code></pre>
-<h2 id="常用工具推荐"><a href="#常用工具推荐" class="headerlink" title="常用工具推荐"></a>常用工具推荐</h2><ul>
+<h2 id="常用工具推荐">常用工具推荐<a class="headerlink" href="#常用工具推荐"></a></h2>
+<ul>
 <li>编辑器：VS Code, Typora, Obsidian</li>
 <li>在线编辑：StackEdit, Dillinger</li>
 <li>转换工具：Pandoc, Markdown to PDF</li>
 </ul>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>这是脚注的内容 <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
 
     </div>
     
     <script src="/js/particlex-toc.js" defer></script>
     
     
-    
-    <div id="comment">
-        <div id="giscus-container" class="giscus"></div>
-    </div>
     
     
     
@@ -423,23 +468,6 @@ ___
     <script src="/js/core-values-click.js"></script>
     
     
-<script
-    src="https://giscus.app/client.js"
-    data-repo=""
-    data-repo-id=""
-    data-category=""
-    data-category-id=""
-    data-mapping="pathname"
-    data-strict="0"
-    data-reactions-enabled="1"
-    data-emit-metadata="0"
-    data-input-position="bottom"
-    data-theme="preferred_color_scheme"
-    data-lang=""
-    crossorigin
-    async
-></script>
-
 
 
 

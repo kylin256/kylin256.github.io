@@ -100,11 +100,7 @@
             this.element.style.position = 'relative';
             this.element.style.overflow = 'hidden';
             
-            // 设置最小高度
-            if (!this.element.style.minHeight) {
-                this.element.style.minHeight = this.config.minHeight;
-            }
-            
+            // 高度交给内容自身，不再设置 min-height
             this.log('元素样式已设置');
         }
         
@@ -157,15 +153,9 @@
             // 保存原始viewBox
             this.saveOriginalDimensions();
             
-            // 设置SVG样式
-            this.svg.style.maxWidth = '100%';
-            this.svg.style.maxHeight = '100%';
-            this.svg.style.width = 'auto';
-            this.svg.style.height = 'auto';
+            // 只设置交互相关样式：尺寸完全交给 mermaid 生成的 max-width / viewBox，
+            // 否则会覆盖 mermaid 自带的 max-width，把小图表拉伸、大图表压扁
             this.svg.style.cursor = 'grab';
-            
-            // 根据SVG尺寸调整容器高度
-            this.adjustContainerHeight();
             
             this.log('透明容器和SVG已设置');
         }
@@ -192,22 +182,10 @@
         }
         
         // 调整容器高度
+        // 说明：地图尺寸完全交给 mermaid 生成的 svg（自带 max-width + viewBox），
+        // 这里不再写死高度，否则窗口 resize 时又会被重新撑成 500px / 压扁
         adjustContainerHeight() {
-            if (!this.originalViewBox) return;
-            
-            const elementWidth = this.element.clientWidth;
-            if (elementWidth > 0) {
-                // 根据宽高比计算合适的高度
-                const aspectRatio = this.originalViewBox.height / this.originalViewBox.width;
-                let calculatedHeight = elementWidth * aspectRatio;
-                
-                // 设置最小和最大限制
-                calculatedHeight = Math.max(calculatedHeight, 180);
-                calculatedHeight = Math.min(calculatedHeight, 500);
-                
-                this.element.style.height = `${calculatedHeight}px`;
-                this.log(`调整容器高度: ${calculatedHeight}px (宽高比: ${aspectRatio.toFixed(2)})`);
-            }
+            return;
         }
         
         // 绑定事件

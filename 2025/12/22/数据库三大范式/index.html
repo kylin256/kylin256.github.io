@@ -47,7 +47,7 @@
 
 
 
-<script src="https://s4.zstatic.net/ajax/libs/twikoo/1.6.31/twikoo.all.min.js"></script>
+<script src="/js/lib/twikoo.all.min.js"></script>
 
 
 
@@ -190,7 +190,7 @@
             
             <span class="tag">
                 
-                <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/" style="color: #00a596">
+                <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/" style="color: #03a9f4">
                     数据库
                 </a>
             </span>
@@ -207,8 +207,10 @@
     </div>
     
     <div class="content" v-pre>
-        <h1 id="🗄️-数据库三大范式详解"><a href="#🗄️-数据库三大范式详解" class="headerlink" title="🗄️ 数据库三大范式详解"></a>🗄️ 数据库三大范式详解</h1><span id="more"></span>
-<h2 id="📚-引言"><a href="#📚-引言" class="headerlink" title="📚 引言"></a>📚 引言</h2><blockquote>
+        <h1>🗄️ 数据库三大范式详解</h1>
+<span id="more"></span>
+<h2 id="📚-引言">📚 引言<a class="headerlink" href="#📚-引言"></a></h2>
+<blockquote>
 <p>数据库范式是数据库设计中的规范化理论，用于减少数据冗余、提高数据一致性、避免数据异常。</p>
 </blockquote>
 <pre><code class="sql">-- 这是一个不符合范式的示例表（后续我们会逐步优化）
@@ -226,18 +228,21 @@ CREATE TABLE 学生选课信息 (
     成绩 INT
 );
 </code></pre>
-<h2 id="📊-范式关系总览"><a href="#📊-范式关系总览" class="headerlink" title="📊 范式关系总览"></a>📊 范式关系总览</h2><pre class="mermaid">graph TD
+<h2 id="📊-范式关系总览">📊 范式关系总览<a class="headerlink" href="#📊-范式关系总览"></a></h2>
+<pre class="mermaid">graph TD
     A[非规范化表] -->|第一范式| B[1NF: 确保原子性]
     B -->|第二范式| C[2NF: 消除部分依赖]
     C -->|第三范式| D[3NF: 消除传递依赖]
     D -->|更高级| E[BCNF/4NF/5NF]</pre>
-
-<h2 id="🥇-第一范式（1NF）-确保原子性"><a href="#🥇-第一范式（1NF）-确保原子性" class="headerlink" title="🥇 第一范式（1NF）- 确保原子性"></a>🥇 第一范式（1NF）- 确保原子性</h2><h3 id="📌-核心要求"><a href="#📌-核心要求" class="headerlink" title="📌 核心要求"></a>📌 核心要求</h3><ul>
+<h2 id="🥇-第一范式（1NF）-确保原子性">🥇 第一范式（1NF）- 确保原子性<a class="headerlink" href="#🥇-第一范式（1NF）-确保原子性"></a></h2>
+<h3 id="📌-核心要求">📌 核心要求<a class="headerlink" href="#📌-核心要求"></a></h3>
+<ul>
 <li>✅ 每列都是不可再分的原子值</li>
 <li>✅ 每行数据唯一可识别</li>
 <li>✅ 列的顺序无关紧要</li>
 </ul>
-<h3 id="❌-违反1NF的常见问题"><a href="#❌-违反1NF的常见问题" class="headerlink" title="❌ 违反1NF的常见问题"></a>❌ 违反1NF的常见问题</h3><table>
+<h3 id="❌-违反1NF的常见问题">❌ 违反1NF的常见问题<a class="headerlink" href="#❌-违反1NF的常见问题"></a></h3>
+<table>
 <thead>
 <tr>
 <th>问题类型</th>
@@ -245,7 +250,8 @@ CREATE TABLE 学生选课信息 (
 <th>问题描述</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>多值属性</td>
 <td><code>电话: &quot;13800138000,13800138001&quot;</code></td>
 <td>一个字段存储多个值</td>
@@ -260,8 +266,10 @@ CREATE TABLE 学生选课信息 (
 <td>同一学生多门课程放在同一行</td>
 <td>数据重复存储</td>
 </tr>
-</tbody></table>
-<h3 id="🎯-1NF修正示例"><a href="#🎯-1NF修正示例" class="headerlink" title="🎯 1NF修正示例"></a>🎯 1NF修正示例</h3><p>修正前（违反1NF）：</p>
+</tbody>
+</table>
+<h3 id="🎯-1NF修正示例">🎯 1NF修正示例<a class="headerlink" href="#🎯-1NF修正示例"></a></h3>
+<p>修正前（违反1NF）：</p>
 <table>
 <thead>
 <tr>
@@ -271,7 +279,8 @@ CREATE TABLE 学生选课信息 (
 <th>课程列表</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>1001</td>
 <td>张三</td>
 <td>13800138000,13800138001</td>
@@ -283,7 +292,8 @@ CREATE TABLE 学生选课信息 (
 <td>13900139000</td>
 <td>数学</td>
 </tr>
-</tbody></table>
+</tbody>
+</table>
 <p>修正后（符合1NF）：</p>
 <pre><code class="sql">-- 拆分多值字段
 CREATE TABLE 学生 (
@@ -305,7 +315,8 @@ CREATE TABLE 选课 (
     FOREIGN KEY (学生ID) REFERENCES 学生(学生ID)
 );
 </code></pre>
-<h3 id="📝-1NF检查清单"><a href="#📝-1NF检查清单" class="headerlink" title="📝 1NF检查清单"></a>📝 1NF检查清单</h3><pre><code class="python">def 检查第一范式(表结构):
+<h3 id="📝-1NF检查清单">📝 1NF检查清单<a class="headerlink" href="#📝-1NF检查清单"></a></h3>
+<pre><code class="python">def 检查第一范式(表结构):
     检查点 = [
         &quot;每个字段是否只包含单一值？&quot;,
         &quot;是否有重复的列组？&quot;,
@@ -314,15 +325,20 @@ CREATE TABLE 选课 (
     ]
     return all(检查点)
 </code></pre>
-<h2 id="🥈-第二范式（2NF）-消除部分依赖"><a href="#🥈-第二范式（2NF）-消除部分依赖" class="headerlink" title="🥈 第二范式（2NF）- 消除部分依赖"></a>🥈 第二范式（2NF）- 消除部分依赖</h2><h3 id="📌-核心要求-1"><a href="#📌-核心要求-1" class="headerlink" title="📌 核心要求"></a>📌 核心要求</h3><ul>
+<h2 id="🥈-第二范式（2NF）-消除部分依赖">🥈 第二范式（2NF）- 消除部分依赖<a class="headerlink" href="#🥈-第二范式（2NF）-消除部分依赖"></a></h2>
+<h3 id="📌-核心要求-2">📌 核心要求<a class="headerlink" href="#📌-核心要求-2"></a></h3>
+<ul>
 <li>✅ 首先满足1NF</li>
 <li>✅ 所有非主属性完全依赖于主键</li>
 <li>✅ 消除部分函数依赖</li>
 </ul>
-<h3 id="🔍-什么是部分依赖？"><a href="#🔍-什么是部分依赖？" class="headerlink" title="🔍 什么是部分依赖？"></a>🔍 什么是部分依赖？</h3><blockquote>
-<p>部分依赖：非主属性只依赖于主键的一部分（复合主键时）<br>完全依赖：非主属性依赖于整个主键</p>
+<h3 id="🔍-什么是部分依赖？">🔍 什么是部分依赖？<a class="headerlink" href="#🔍-什么是部分依赖？"></a></h3>
+<blockquote>
+<p>部分依赖：非主属性只依赖于主键的一部分（复合主键时）
+完全依赖：非主属性依赖于整个主键</p>
 </blockquote>
-<h3 id="📊-依赖关系分析"><a href="#📊-依赖关系分析" class="headerlink" title="📊 依赖关系分析"></a>📊 依赖关系分析</h3><pre class="mermaid">graph LR
+<h3 id="📊-依赖关系分析">📊 依赖关系分析<a class="headerlink" href="#📊-依赖关系分析"></a></h3>
+<pre class="mermaid">graph LR
     subgraph "原始表"
         A[复合主键] --> B[学生ID]
         A --> C[课程ID]
@@ -336,8 +352,8 @@ CREATE TABLE 选课 (
         I[课程ID] --> J[课程名称]
         K[学生ID + 课程ID] --> L[成绩]
     end</pre>
-
-<h3 id="❌-违反2NF示例分析"><a href="#❌-违反2NF示例分析" class="headerlink" title="❌ 违反2NF示例分析"></a>❌ 违反2NF示例分析</h3><pre><code class="sql">-- 违反2NF的表结构
+<h3 id="❌-违反2NF示例分析">❌ 违反2NF示例分析<a class="headerlink" href="#❌-违反2NF示例分析"></a></h3>
+<pre><code class="sql">-- 违反2NF的表结构
 CREATE TABLE 选课记录 (
     学生ID INT,
     课程ID INT,
@@ -358,7 +374,8 @@ CREATE TABLE 选课记录 (
 <th>问题</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>学生姓名</td>
 <td>学生ID</td>
 <td>✅ 是</td>
@@ -376,8 +393,10 @@ CREATE TABLE 选课记录 (
 <td>❌ 否</td>
 <td>完全依赖主键</td>
 </tr>
-</tbody></table>
-<h3 id="🎯-2NF修正方案"><a href="#🎯-2NF修正方案" class="headerlink" title="🎯 2NF修正方案"></a>🎯 2NF修正方案</h3><pre><code class="sql">-- 符合2NF的设计
+</tbody>
+</table>
+<h3 id="🎯-2NF修正方案">🎯 2NF修正方案<a class="headerlink" href="#🎯-2NF修正方案"></a></h3>
+<pre><code class="sql">-- 符合2NF的设计
 -- 表1：学生信息
 CREATE TABLE 学生 (
     学生ID INT PRIMARY KEY,
@@ -401,7 +420,8 @@ CREATE TABLE 选课记录 (
     FOREIGN KEY (课程ID) REFERENCES 课程(课程ID)
 );
 </code></pre>
-<h3 id="📈-2NF优化前后对比"><a href="#📈-2NF优化前后对比" class="headerlink" title="📈 2NF优化前后对比"></a>📈 2NF优化前后对比</h3><table>
+<h3 id="📈-2NF优化前后对比">📈 2NF优化前后对比<a class="headerlink" href="#📈-2NF优化前后对比"></a></h3>
+<table>
 <thead>
 <tr>
 <th>指标</th>
@@ -410,7 +430,8 @@ CREATE TABLE 选课记录 (
 <th>改进效果</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>数据冗余</td>
 <td>高</td>
 <td>低</td>
@@ -434,16 +455,22 @@ CREATE TABLE 选课记录 (
 <td>消除</td>
 <td>✅ 消除</td>
 </tr>
-</tbody></table>
-<h2 id="🥉-第三范式（3NF）-消除传递依赖"><a href="#🥉-第三范式（3NF）-消除传递依赖" class="headerlink" title="🥉 第三范式（3NF）- 消除传递依赖"></a>🥉 第三范式（3NF）- 消除传递依赖</h2><h3 id="📌-核心要求-2"><a href="#📌-核心要求-2" class="headerlink" title="📌 核心要求"></a>📌 核心要求</h3><ul>
+</tbody>
+</table>
+<h2 id="🥉-第三范式（3NF）-消除传递依赖">🥉 第三范式（3NF）- 消除传递依赖<a class="headerlink" href="#🥉-第三范式（3NF）-消除传递依赖"></a></h2>
+<h3 id="📌-核心要求-3">📌 核心要求<a class="headerlink" href="#📌-核心要求-3"></a></h3>
+<ul>
 <li>✅ 首先满足2NF</li>
 <li>✅ 消除传递函数依赖</li>
 <li>✅ 所有非主属性直接依赖于主键</li>
 </ul>
-<h3 id="🔍-什么是传递依赖？"><a href="#🔍-什么是传递依赖？" class="headerlink" title="🔍 什么是传递依赖？"></a>🔍 什么是传递依赖？</h3><blockquote>
-<p>传递依赖：A → B → C，则 C 传递依赖于 A<br>消除后：A → B，A → C（直接依赖）</p>
+<h3 id="🔍-什么是传递依赖？">🔍 什么是传递依赖？<a class="headerlink" href="#🔍-什么是传递依赖？"></a></h3>
+<blockquote>
+<p>传递依赖：A → B → C，则 C 传递依赖于 A
+消除后：A → B，A → C（直接依赖）</p>
 </blockquote>
-<h3 id="📊-3NF问题示例"><a href="#📊-3NF问题示例" class="headerlink" title="📊 3NF问题示例"></a>📊 3NF问题示例</h3><pre><code class="sql">-- 违反3NF的表结构
+<h3 id="📊-3NF问题示例">📊 3NF问题示例<a class="headerlink" href="#📊-3NF问题示例"></a></h3>
+<pre><code class="sql">-- 违反3NF的表结构
 CREATE TABLE 学生选课详情 (
     学生ID INT PRIMARY KEY,
     学生姓名 VARCHAR(50),
@@ -459,7 +486,8 @@ CREATE TABLE 学生选课详情 (
 学生ID → 学院ID → 学院地址（传递依赖 ❌）
 学生ID → 成绩（直接依赖 ✅）
 </code></pre>
-<h3 id="🎯-3NF修正方案"><a href="#🎯-3NF修正方案" class="headerlink" title="🎯 3NF修正方案"></a>🎯 3NF修正方案</h3><pre><code class="sql">-- 符合3NF的设计
+<h3 id="🎯-3NF修正方案">🎯 3NF修正方案<a class="headerlink" href="#🎯-3NF修正方案"></a></h3>
+<pre><code class="sql">-- 符合3NF的设计
 -- 表1：学院信息
 CREATE TABLE 学院 (
     学院ID INT PRIMARY KEY,
@@ -484,7 +512,8 @@ CREATE TABLE 选课成绩 (
     FOREIGN KEY (学生ID) REFERENCES 学生(学生ID)
 );
 </code></pre>
-<h3 id="📋-3NF检查算法"><a href="#📋-3NF检查算法" class="headerlink" title="📋 3NF检查算法"></a>📋 3NF检查算法</h3><pre><code class="python">def 检查第三范式(表结构):
+<h3 id="📋-3NF检查算法">📋 3NF检查算法<a class="headerlink" href="#📋-3NF检查算法"></a></h3>
+<pre><code class="python">def 检查第三范式(表结构):
     &quot;&quot;&quot;
     检查表是否符合第三范式
     返回：True/False 和 问题描述
@@ -498,7 +527,9 @@ CREATE TABLE 选课成绩 (
     
     return len(问题列表) == 0, 问题列表
 </code></pre>
-<h2 id="🏆-三大范式综合应用"><a href="#🏆-三大范式综合应用" class="headerlink" title="🏆 三大范式综合应用"></a>🏆 三大范式综合应用</h2><h3 id="🎯-完整优化案例"><a href="#🎯-完整优化案例" class="headerlink" title="🎯 完整优化案例"></a>🎯 完整优化案例</h3><p><strong>初始表（违反所有范式）</strong>：</p>
+<h2 id="🏆-三大范式综合应用">🏆 三大范式综合应用<a class="headerlink" href="#🏆-三大范式综合应用"></a></h2>
+<h3 id="🎯-完整优化案例">🎯 完整优化案例<a class="headerlink" href="#🎯-完整优化案例"></a></h3>
+<p><strong>初始表（违反所有范式）</strong>：</p>
 <pre><code class="sql">CREATE TABLE 综合信息 (
     订单ID INT,
     客户ID INT,
@@ -530,7 +561,6 @@ CREATE TABLE 选课成绩 (
         E5[订单表]
         E6[订单详情表]
     end</pre>
-
 <p><strong>最终设计（符合3NF）</strong>：</p>
 <pre><code class="sql">-- 1. 城市表
 CREATE TABLE 城市 (
@@ -581,7 +611,8 @@ CREATE TABLE 订单详情 (
     FOREIGN KEY (产品ID) REFERENCES 产品(产品ID)
 );
 </code></pre>
-<h3 id="📊-范式对比总结表"><a href="#📊-范式对比总结表" class="headerlink" title="📊 范式对比总结表"></a>📊 范式对比总结表</h3><table>
+<h3 id="📊-范式对比总结表">📊 范式对比总结表<a class="headerlink" href="#📊-范式对比总结表"></a></h3>
+<table>
 <thead>
 <tr>
 <th>特性</th>
@@ -591,7 +622,8 @@ CREATE TABLE 订单详情 (
 <th>非规范化</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>数据冗余</td>
 <td>较高</td>
 <td>中等</td>
@@ -638,10 +670,12 @@ CREATE TABLE 订单详情 (
 <td>所有数据库</td>
 <td>OLTP系统</td>
 <td>规范系统</td>
-<td>报表&#x2F;分析</td>
+<td>报表/分析</td>
 </tr>
-</tbody></table>
-<h3 id="⚖️-范式的优缺点"><a href="#⚖️-范式的优缺点" class="headerlink" title="⚖️ 范式的优缺点"></a>⚖️ 范式的优缺点</h3><p>✅ 优点</p>
+</tbody>
+</table>
+<h3 id="⚖️-范式的优缺点">⚖️ 范式的优缺点<a class="headerlink" href="#⚖️-范式的优缺点"></a></h3>
+<p>✅ 优点</p>
 <pre class="mermaid">graph LR
     A[范式优点] --> B[数据一致性]
     A --> C[减少冗余]
@@ -652,9 +686,13 @@ CREATE TABLE 订单详情 (
     C --> C1[节省空间]
     D --> D1[操作安全]
     E --> E1[易于维护]</pre>
-
-<p>⚠️ 缺点<br>1.查询性能可能下降（需要多表连接）<br>2.设计复杂度增加<br>3.过度规范化可能导致效率降低</p>
-<h2 id="🎯-实际应用建议"><a href="#🎯-实际应用建议" class="headerlink" title="🎯 实际应用建议"></a>🎯 实际应用建议</h2><h3 id="📋-决策指南"><a href="#📋-决策指南" class="headerlink" title="📋 决策指南"></a>📋 决策指南</h3><pre><code class="python">def 选择范式级别(应用场景):
+<p>⚠️ 缺点
+1.查询性能可能下降（需要多表连接）
+2.设计复杂度增加
+3.过度规范化可能导致效率降低</p>
+<h2 id="🎯-实际应用建议">🎯 实际应用建议<a class="headerlink" href="#🎯-实际应用建议"></a></h2>
+<h3 id="📋-决策指南">📋 决策指南<a class="headerlink" href="#📋-决策指南"></a></h3>
+<pre><code class="python">def 选择范式级别(应用场景):
     &quot;&quot;&quot;
     根据应用需求选择适当的范式级别
     &quot;&quot;&quot;
@@ -667,7 +705,8 @@ CREATE TABLE 订单详情 (
     &#125;
     return 建议.get(应用场景, &quot;默认使用3NF&quot;)
 </code></pre>
-<h3 id="🔄-反规范化策略"><a href="#🔄-反规范化策略" class="headerlink" title="🔄 反规范化策略"></a>🔄 反规范化策略</h3><p>有时候为了性能需要故意违反范式：</p>
+<h3 id="🔄-反规范化策略">🔄 反规范化策略<a class="headerlink" href="#🔄-反规范化策略"></a></h3>
+<p>有时候为了性能需要故意违反范式：</p>
 <table>
 <thead>
 <tr>
@@ -676,7 +715,8 @@ CREATE TABLE 订单详情 (
 <th>使用场景</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>冗余字段</td>
 <td>添加重复数据避免连接</td>
 <td>频繁查询的关联数据</td>
@@ -696,7 +736,8 @@ CREATE TABLE 订单详情 (
 <td>按列分割表</td>
 <td>宽表查询优化</td>
 </tr>
-</tbody></table>
+</tbody>
+</table>
 <blockquote>
 <p><em>“数据库设计既是科学，也是艺术。范式提供了理论指导，但实践经验同样重要。”</em></p>
 </blockquote>
@@ -706,10 +747,6 @@ CREATE TABLE 订单详情 (
     <script src="/js/particlex-toc.js" defer></script>
     
     
-    
-    <div id="comment">
-        <div id="giscus-container" class="giscus"></div>
-    </div>
     
     
     
@@ -737,9 +774,9 @@ CREATE TABLE 订单详情 (
         
     </div>
     
-        <!-- 使用 CloudFlare CDN，更稳定 -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.0/dist/svg-pan-zoom.min.js"></script>
+        <!-- 本地自托管 mermaid，避免 CDN 不稳定时图表加载失败、退化成源码 -->
+        <script src="/js/lib/mermaid.min.js"></script>
+        <script>mermaid.initialize({"theme":"default","securityLevel":"loose","startOnLoad":true,"htmlLabels":true,"fontFamily":"Arial, sans-serif"});</script>
         <!-- 引入自定义的交互控制脚本 -->
         <script src="/js/mermaid-blog.js" defer></script>
         <link rel="stylesheet" href="/css/mermaid-blog.css">
@@ -754,23 +791,6 @@ CREATE TABLE 订单详情 (
     <script src="/js/core-values-click.js"></script>
     
     
-<script
-    src="https://giscus.app/client.js"
-    data-repo=""
-    data-repo-id=""
-    data-category=""
-    data-category-id=""
-    data-mapping="pathname"
-    data-strict="0"
-    data-reactions-enabled="1"
-    data-emit-metadata="0"
-    data-input-position="bottom"
-    data-theme="preferred_color_scheme"
-    data-lang=""
-    crossorigin
-    async
-></script>
-
 
 
 
