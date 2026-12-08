@@ -42,83 +42,119 @@ const app = Vue.createApp({
 });
 app.mount("#layout");
 
-/* 表情面板：手指拖动列表滚动（不依赖浏览器原生滚动），并区分"滑动/点选" */
-(function () {
-    let drag = null;
-    let moved = false;
-    let movedTimer = null;
+/* 表情面板（手机端）
+   【问题】Twikoo 给 .OwO 挂了 ClickOutside（document 捕获阶段的 click），只要 click 目标不在
+   .OwO 内就把面板收起。手指滑动松手、浏览器在固定定位面板上补发 click 时都会被误判，
+   表现就是"滑着滑着面板自己关了""点 tab 面板也关了"。
 
-    function getList(target) {
-        return target && target.closest ? target.closest('.OwO-items') : null;
+   【做法】
+   1. 把 .OwO 上的 ClickOutside 监听摘掉，换成自己的关闭规则：只有"手指没移动过的点按、
+      且点在面板外"才关闭。面板内部的点击一律不管，tab / 表情 / 输入框全部交给 Twikoo。
+   2. 滚动优先用浏览器原生滚动（CSS: overflow-y:auto + touch-action:pan-y）；
+      万一某台手机上原生滚动没生效（列表 scrollTop 一直没动），自动退回脚本改 scrollTop，
+      两种方式不会同时生效，不会互相打架。 */
+(function () {
+    let startX = 0;
+    let startY = 0;
+    let moved = false; // 本次手势是否发生过明显位移（=滑动，不是点按）
+    let lastTouchAt = 0;
+
+    // 列表滚动兜底
+    let list = null;
+    let mode = "none"; // none | native | manual
+    let baseTop = 0;
+    let prevTop = 0;
+
+    function fromTouch(e) {
+        if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return true;
+        return Date.now() - lastTouchAt < 1000;
     }
 
-    document.addEventListener('pointerdown', function (e) {
-        const list = getList(e.target);
-        if (!list) return;
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
+    document.addEventListener("touchstart", function (e) {
+        lastTouchAt = Date.now();
+        moved = e.touches.length !== 1;
 
-        drag = {
-            list: list,
-            startY: e.clientY,
-            startTop: list.scrollTop,
-            lastY: e.clientY,
-            lastT: Date.now(),
-            v: 0,
-        };
-        moved = false;
-        clearTimeout(movedTimer);
-        try {
-            list.setPointerCapture(e.pointerId);
-        } catch (err) {}
-    }, true);
-
-    document.addEventListener('pointermove', function (e) {
-        if (!drag) return;
-
-        const dy = e.clientY - drag.startY;
-        if (Math.abs(dy) > 6) moved = true;
-        drag.list.scrollTop = drag.startTop - dy;
-
-        const now = Date.now();
-        const dt = now - drag.lastT;
-        if (dt > 0) drag.v = (e.clientY - drag.lastY) / dt;
-        drag.lastY = e.clientY;
-        drag.lastT = now;
-    }, true);
-
-    function endDrag() {
-        if (!drag) return;
-
-        const list = drag.list;
-        let vel = drag.v * 16;
-        drag = null;
-
-        // 轻微惯性，停得快一点，避免滑过头
-        if (Math.abs(vel) > 1) {
-            (function step() {
-                if (Math.abs(vel) < 0.5) return;
-                list.scrollTop -= vel;
-                vel *= 0.9;
-                requestAnimationFrame(step);
-            })();
+        const el = e.target && e.target.closest ? e.target.closest(".OwO-items") : null;
+        if (el && !moved) {
+            list = el;
+            mode = "none";
+            baseTop = prevTop = el.scrollTop;
+        } else {
+            list = null;
         }
 
-        // 手指抬起后浏览器会补一个 click，等它过去再允许点选
-        clearTimeout(movedTimer);
-        movedTimer = setTimeout(function () {
-            moved = false;
-        }, 300);
-    }
+        if (moved) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { capture: true, passive: true });
 
-    document.addEventListener('pointerup', endDrag, true);
-    document.addEventListener('pointercancel', endDrag, true);
+    document.addEventListener("touchmove", function (e) {
+        lastTouchAt = Date.now();
+        if (e.touches.length !== 1) return;
 
-    // 必须挂在 window 捕获阶段：Twikoo 在更外层就监听了 click 并会收起面板
-    window.addEventListener('click', function (e) {
-        if (!moved) return;
-        // 拖动刚结束时浏览器补发的 click 一律吃掉，否则会被 Twikoo 当成"点选表情/点外关闭"
-        e.stopPropagation();
-        e.preventDefault();
+        const y = e.touches[0].clientY;
+        if (Math.abs(e.touches[0].clientX - startX) > 8 || Math.abs(y - startY) > 8) moved = true;
+
+        if (!list) return;
+        if (!list.isConnected || list.clientHeight === 0) {
+            list = null;
+            return;
+        }
+
+        if (mode === "none") {
+            if (list.scrollTop !== prevTop) mode = "native";     // 浏览器自己在滚
+            else if (Math.abs(y - startY) > 20) {                 // 浏览器没动，换脚本滚
+                mode = "manual";
+                baseTop = list.scrollTop;
+                startY = y;
+                moved = true;
+            }
+        }
+        prevTop = list.scrollTop;
+
+        if (mode === "manual") {
+            list.scrollTop = baseTop - (y - startY);
+            if (e.cancelable) e.preventDefault();
+        }
+    }, { capture: true, passive: false });
+
+    document.addEventListener("touchend", function () {
+        lastTouchAt = Date.now();
+        list = null;
+        mode = "none";
+    }, { capture: true, passive: true });
+
+    document.addEventListener("mousedown", function (e) {
+        if (fromTouch(e)) return;
         moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+    }, true);
+
+    document.addEventListener("mousemove", function (e) {
+        if (fromTouch(e)) return;
+        if (Math.abs(e.clientX - startX) > 8 || Math.abs(e.clientY - startY) > 8) moved = true;
+    }, true);
+
+    // 摘掉 Twikoo 挂在 .OwO 上的 ClickOutside（Twikoo 异步渲染，先轮询几秒）
+    function dropClickOutside() {
+        const el = document.querySelector(".OwO");
+        if (!el || !el.__tkClickoutside) return;
+        document.removeEventListener("click", el.__tkClickoutside, true);
+        delete el.__tkClickoutside;
+    }
+    dropClickOutside();
+    // Twikoo 重新渲染时可能把这个监听再挂回来，所以持续巡检（每秒一次，开销可忽略）
+    setInterval(dropClickOutside, 1000);
+
+    // 只有"没滑动过的点按、且点在面板外"才收起面板
+    window.addEventListener("click", function (e) {
+        const el = document.querySelector(".OwO");
+        if (!el || !el.classList.contains("OwO-open")) return;
+        const t = e.target;
+        if (!(t instanceof Element)) return; // 浏览器补发的、目标是 document 的 click，忽略
+        if (t.closest(".OwO")) return;       // 点在面板里（tab / 表情 / 滚动条）一律不关
+        if (moved) { moved = false; return; } // 刚滑完补发的那一下，不关
+        el.classList.remove("OwO-open");
     }, true);
 })();

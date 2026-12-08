@@ -1111,8 +1111,8 @@ ol li {
         overflow-y: auto;
         overscroll-behavior: contain;
         -webkit-overflow-scrolling: touch;
-        /* 拖动滚动交给 main.js 处理，避免和页面滚动打架 */
-        touch-action: none;
+        /* 交给浏览器原生滚动：手指滑动不会产生 click，也不需要任何 JS 拦截 */
+        touch-action: pan-y;
         scrollbar-width: auto;
         scrollbar-color: #8ab5ff #eef4ff;
         padding-bottom: 4px;
